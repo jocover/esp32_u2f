@@ -6,6 +6,7 @@ idf_component_register(
     "littlefs/lfs.c" "littlefs/lfs_util.c"
     INCLUDE_DIRS "include" "crypto/include" "littlefs" 
     REQUIRES driver mbedtls efuse esp_partition esp_timer
+    PRIV_REQUIRES esp_ringbuf esp_driver_gptimer
     EMBED_FILES "cert/u2f_cert.bin" "cert/u2f_cert_key.bin" "cert/u2f_aaguid.bin"
     )
 

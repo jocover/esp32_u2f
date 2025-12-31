@@ -106,7 +106,9 @@ void mpi_enable_hardware_hw_op( void )
     esp_crypto_mpi_lock_acquire();
 
     /* Enable RSA hardware */
+#ifdef PERIPH_RSA_MODULE
     periph_module_enable(PERIPH_RSA_MODULE);
+#endif
 
 #ifdef CONFIG_IDF_TARGET_ESP32S3
     REG_CLR_BIT(SYSTEM_RSA_PD_CTRL_REG, SYSTEM_RSA_MEM_PD);
@@ -131,7 +133,9 @@ void mpi_disable_hardware_hw_op( void )
     DPORT_REG_SET_BIT(DPORT_RSA_PD_CTRL_REG, DPORT_RSA_PD);
 #endif
     /* Disable RSA hardware */
+#ifdef PERIPH_RSA_MODULE
     periph_module_disable(PERIPH_RSA_MODULE);
+#endif
 
     esp_crypto_mpi_lock_release();
 }
